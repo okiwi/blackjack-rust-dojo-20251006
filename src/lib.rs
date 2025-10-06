@@ -4,6 +4,12 @@ impl Score {
     pub fn new(value: u8) -> Self {
         Self(value)
     }
+    pub fn exclamation(&self) -> &str {
+        match self.0 {
+            21 => "Blackjack!",
+            _ => "score"
+        }
+    }
 }
 
 impl std::iter::Sum for Score{
@@ -22,12 +28,14 @@ pub fn scores(cards: &[Card]) -> Score {
 }
 
 pub enum Card {
-    Deuce
+    Deuce, Ten, Ace11
 }
 impl Card {
     pub fn score(&self) -> Score {
         match self {
-            Self::Deuce => Score::new(2)
+            Self::Deuce => Score::new(2),
+            Self::Ten => Score::new(10),
+            Self::Ace11 => Score::new(11),
         }
     }
 }
