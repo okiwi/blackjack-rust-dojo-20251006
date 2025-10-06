@@ -6,8 +6,19 @@ impl Score {
     }
 }
 
+impl std::iter::Sum for Score{
+    fn sum<I>(scores: I) -> Self where I: Iterator::<Item = Score> {
+        let score = scores.map(|score|score.0).sum();
+        return Score(score);
+    }
+}
+
 pub fn score(card: Card) -> Score {
     card.score()
+}
+
+pub fn scores(cards: &[Card]) -> Score {
+    cards.iter().map(|card|card.score()).sum()
 }
 
 pub enum Card {
