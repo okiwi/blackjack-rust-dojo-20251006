@@ -18,3 +18,11 @@ fn test_ten_ace_scores_blackjack() {
     let res = scores(&[Card::Ten, Card::Ace11]);
     assert!(res.exclamation() == "Blackjack!");
 }
+
+
+
+#[test]
+fn test_ace_ace_scores_bust() {
+    let res = scores(&[Card::Ten, Card::Ten, Card::Deuce]);
+    assert!(res.exclamation() == "Bust!");
+}

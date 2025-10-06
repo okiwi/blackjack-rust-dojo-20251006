@@ -7,6 +7,7 @@ impl Score {
     pub fn exclamation(&self) -> &str {
         match self.0 {
             21 => "Blackjack!",
+            22.. => "Bust!",
             _ => "score"
         }
     }
