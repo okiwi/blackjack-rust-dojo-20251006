@@ -26,3 +26,17 @@ fn test_ace_ace_scores_bust() {
     let res = scores(&[Card::Ten, Card::Ten, Card::Deuce]);
     assert!(res.exclamation() == "Bust!");
 }
+
+#[test]
+fn test_ten_ten_ace_ace_scores_bust() {
+    let res = scores(&[Card::Ten, Card::Ten, Card::Ace, Card::Ace]);
+    assert!(res.value() == 22);
+    assert!(res.exclamation() == "Bust!");
+}
+
+#[test]
+fn test_ten_ten_ace_scores_blackjack() {
+    let res = scores(&[Card::Ten, Card::Ten, Card::Ace]);
+    assert!(res.value() == 21);
+    assert!(res.exclamation() == "Blackjack!");
+}

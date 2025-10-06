@@ -1,4 +1,4 @@
-#[derive(PartialEq)]
+#[derive(PartialEq, Copy, Clone)]
 pub struct Score(u8);
 impl Score {
     pub fn new(value: u8) -> Self {
@@ -10,6 +10,10 @@ impl Score {
             22.. => "Bust!",
             _ => "score"
         }
+    }
+
+    pub fn value(&self) -> u8 {
+        self.0
     }
 }
 
@@ -25,11 +29,29 @@ pub fn score(card: Card) -> Score {
 }
 
 pub fn scores(cards: &[Card]) -> Score {
-    cards.iter().map(|card|card.score()).sum()
+    let mut scores = cards.iter().map(|card|card.score()).collect::<Vec<Score>>();
+
+    loop {
+        let score: Score = scores.iter().cloned().sum();
+
+        if score.0 > 21 {
+            // we need to flip a 11 as a 1
+            if let Some(pos) = scores.iter().position(|c| c.0 == 11) {
+                scores[pos] = Score::new(1);
+            } else {
+                // no 11 to flip 
+                return score;
+            }
+        } else {
+            // we have no issue here
+            return score
+        }
+    }
+    
 }
 
 pub enum Card {
-    Deuce, Ten, Ace11
+    Deuce, Ten, Ace11, Ace
 }
 impl Card {
     pub fn score(&self) -> Score {
@@ -37,6 +59,7 @@ impl Card {
             Self::Deuce => Score::new(2),
             Self::Ten => Score::new(10),
             Self::Ace11 => Score::new(11),
+            Self::Ace => Score::new(11),
         }
     }
 }
