@@ -15,7 +15,7 @@ fn test_double_deuce_score_four() {
 
 #[test]
 fn test_ten_ace_scores_blackjack() {
-    let res = scores(&[Card::Ten, Card::Ace11]);
+    let res = scores(&[Card::Ten, Card::Ace]);
     assert!(res.exclamation() == "Blackjack!");
 }
 

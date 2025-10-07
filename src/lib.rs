@@ -51,14 +51,13 @@ pub fn scores(cards: &[Card]) -> Score {
 }
 
 pub enum Card {
-    Deuce, Ten, Ace11, Ace
+    Deuce, Ten, Ace
 }
 impl Card {
     pub fn score(&self) -> Score {
         match self {
             Self::Deuce => Score::new(2),
             Self::Ten => Score::new(10),
-            Self::Ace11 => Score::new(11),
             Self::Ace => Score::new(11),
         }
     }
