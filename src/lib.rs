@@ -24,12 +24,14 @@ impl std::iter::Sum for Score{
     }
 }
 
-pub fn score(card: Card) -> Score {
-    card.score()
+/// Get the standard score of a card (i.e 11 for an Ace)
+pub fn standard_score(card: Card) -> Score {
+    card.standard_score()
 }
 
-pub fn scores(cards: &[Card]) -> Score {
-    let mut scores = cards.iter().map(|card|card.score()).collect::<Vec<Score>>();
+/// Get the true score of a list of cards (Ace can be downgraded to 1)
+pub fn score(cards: &[Card]) -> Score {
+    let mut scores = cards.iter().map(|card|card.standard_score()).collect::<Vec<Score>>();
 
     loop {
         let score: Score = scores.iter().cloned().sum();
@@ -59,7 +61,7 @@ macro_rules! build_cards {
         }
 
         impl Card {
-            pub fn score(&self) -> Score {
+            pub fn standard_score(&self) -> Score {
                 match self {
                     $(
                         Self::$kind => Score::new($value)
