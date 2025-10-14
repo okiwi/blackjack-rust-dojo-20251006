@@ -64,8 +64,8 @@ impl std::iter::Sum for Score{
 
 
 /// Get the standard score of a card (i.e 11 for an Ace)
-pub fn standard_score(card: Card) -> Score {
-    card.standard_score()
+pub fn standard_score<C: AsRef<Card>>(card: C) -> Score {
+    card.as_ref().standard_score()
 }
 
 /// Get the true score of a list of cards (Ace can be downgraded to 1)
@@ -126,4 +126,34 @@ build_cards! {
     Queen => 10,
     King => 10,
     Ace => 11 // However it can be 1
+}
+
+
+impl AsRef<Card> for Card {
+    fn as_ref(&self) -> &Card {
+        self
+    }
+}
+
+pub trait Scorable {
+    fn score(&self) -> Score;
+}
+
+impl Scorable for Card {
+    fn score(&self) -> Score {
+        standard_score(self)
+    }
+}
+
+
+impl Scorable for &[Card] {
+    fn score(&self) -> Score {
+        score(self)
+    }
+}
+
+impl<const N: usize> Scorable for [Card; N] {
+    fn score(&self) -> Score {
+        score(self)
+    }
 }
