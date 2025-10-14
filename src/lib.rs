@@ -1,4 +1,4 @@
-use std::{fmt::Display};
+use std::{fmt::Display, ops::Add};
 
 
 #[derive(PartialEq, Copy, Clone)]
@@ -21,7 +21,7 @@ impl Display for Exclamation {
 }
 
 #[derive(PartialEq, Copy, Clone)]
-pub struct Score(u8);
+pub struct Score(u8); // XXX u8 is appropriate ?
 impl Score {
     pub fn new(value: u8) -> Self {
         Self(value)
@@ -39,12 +39,29 @@ impl Score {
     }
 }
 
-impl std::iter::Sum for Score{
-    fn sum<I>(scores: I) -> Self where I: Iterator::<Item = Score> {
-        let score = scores.map(|score|score.0).sum();
-        return Score(score);
+
+impl Add for Score {
+    type Output = Score;
+
+    fn add(self, rhs: Self) -> Self::Output {
+        Score(self.0 + rhs.0)
     }
 }
+
+impl std::iter::Sum for Score{
+    fn sum<I>(mut scores: I) -> Self where I: Iterator::<Item = Score> {
+        if let Some(mut score) = scores.next() {
+            for n in scores {
+                score = score + n;
+            }
+            score
+
+        } else {
+            Score(0)
+        }
+    }
+}
+
 
 /// Get the standard score of a card (i.e 11 for an Ace)
 pub fn standard_score(card: Card) -> Score {
