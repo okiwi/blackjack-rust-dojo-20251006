@@ -1,14 +1,36 @@
+use std::{fmt::Display};
+
+
+#[derive(PartialEq, Copy, Clone)]
+pub enum Exclamation {
+    Blackjack,
+    Bust,
+    Score
+}
+
+impl Display for Exclamation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let repr = match self {
+            Self::Blackjack => "Blackjack!",
+            Self::Bust => "Bust!",
+            Self::Score => "score"
+        };
+
+        write!(f, "{repr}")
+    }
+}
+
 #[derive(PartialEq, Copy, Clone)]
 pub struct Score(u8);
 impl Score {
     pub fn new(value: u8) -> Self {
         Self(value)
     }
-    pub fn exclamation(&self) -> &str {
+    pub fn exclamation(&self) -> Exclamation {
         match self.0 {
-            21 => "Blackjack!",
-            22.. => "Bust!",
-            _ => "score"
+            21 => Exclamation::Blackjack,
+            22.. => Exclamation::Bust,
+            _ => Exclamation::Score
         }
     }
 

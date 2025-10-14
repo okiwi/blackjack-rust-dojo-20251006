@@ -1,4 +1,4 @@
-use blackjack_rust::{standard_score, score, Score, Card};
+use blackjack_rust::{score, standard_score, Card, Exclamation, Score};
 
 
 #[test]
@@ -16,7 +16,7 @@ fn test_double_deuce_score_four() {
 #[test]
 fn test_ten_ace_scores_blackjack() {
     let res = score(&[Card::Ten, Card::Ace]);
-    assert!(res.exclamation() == "Blackjack!");
+    assert!(res.exclamation() == Exclamation::Blackjack);
 }
 
 
@@ -24,19 +24,19 @@ fn test_ten_ace_scores_blackjack() {
 #[test]
 fn test_ace_ace_scores_bust() {
     let res = score(&[Card::Ten, Card::Ten, Card::Deuce]);
-    assert!(res.exclamation() == "Bust!");
+    assert!(res.exclamation() == Exclamation::Bust);
 }
 
 #[test]
 fn test_ten_ten_ace_ace_scores_bust() {
     let res = score(&[Card::Ten, Card::Ten, Card::Ace, Card::Ace]);
     assert!(res.value() == 22);
-    assert!(res.exclamation() == "Bust!");
+    assert!(res.exclamation() == Exclamation::Bust);
 }
 
 #[test]
 fn test_ten_ten_ace_scores_blackjack() {
     let res = score(&[Card::Ten, Card::Ten, Card::Ace]);
     assert!(res.value() == 21);
-    assert!(res.exclamation() == "Blackjack!");
+    assert!(res.exclamation() == Exclamation::Blackjack);
 }
