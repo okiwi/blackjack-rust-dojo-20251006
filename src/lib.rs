@@ -50,15 +50,29 @@ pub fn scores(cards: &[Card]) -> Score {
     
 }
 
-pub enum Card {
-    Deuce, Ten, Ace
-}
-impl Card {
-    pub fn score(&self) -> Score {
-        match self {
-            Self::Deuce => Score::new(2),
-            Self::Ten => Score::new(10),
-            Self::Ace => Score::new(11),
+
+macro_rules! build_cards {
+    ( $($kind:ident => $value: expr),* ) => {
+        
+        pub enum Card {
+            $($kind),*
         }
-    }
+
+        impl Card {
+            pub fn score(&self) -> Score {
+                match self {
+                    $(
+                        Self::$kind => Score::new($value)
+                    ),*
+                }
+            }
+        }
+    };
+}
+
+
+build_cards! {
+    Deuce => 2,
+    Ten => 10,
+    Ace => 11
 }
