@@ -1,11 +1,10 @@
 use std::{fmt::Display, ops::Add};
 
-
 #[derive(PartialEq, Copy, Clone)]
 pub enum Exclamation {
     Blackjack,
     Bust,
-    Score
+    Score,
 }
 
 impl Display for Exclamation {
@@ -13,7 +12,7 @@ impl Display for Exclamation {
         let repr = match self {
             Self::Blackjack => "Blackjack!",
             Self::Bust => "Bust!",
-            Self::Score => "score"
+            Self::Score => "score",
         };
 
         write!(f, "{repr}")
@@ -30,7 +29,7 @@ impl Score {
         match self.0 {
             21 => Exclamation::Blackjack,
             22.. => Exclamation::Bust,
-            _ => Exclamation::Score
+            _ => Exclamation::Score,
         }
     }
 
@@ -38,7 +37,6 @@ impl Score {
         self.0
     }
 }
-
 
 impl Add for Score {
     type Output = Score;
@@ -48,20 +46,21 @@ impl Add for Score {
     }
 }
 
-impl std::iter::Sum for Score{
-    fn sum<I>(mut scores: I) -> Self where I: Iterator::<Item = Score> {
+impl std::iter::Sum for Score {
+    fn sum<I>(mut scores: I) -> Self
+    where
+        I: Iterator<Item = Score>,
+    {
         if let Some(mut score) = scores.next() {
             for n in scores {
                 score = score + n;
             }
             score
-
         } else {
             Score(0)
         }
     }
 }
-
 
 /// Get the standard score of a card (i.e 11 for an Ace)
 pub fn standard_score<C: AsRef<Card>>(card: C) -> Score {
@@ -70,7 +69,10 @@ pub fn standard_score<C: AsRef<Card>>(card: C) -> Score {
 
 /// Get the true score of a list of cards (Ace can be downgraded to 1)
 pub fn score(cards: &[Card]) -> Score {
-    let mut scores = cards.iter().map(|card|card.standard_score()).collect::<Vec<Score>>();
+    let mut scores = cards
+        .iter()
+        .map(|card| card.standard_score())
+        .collect::<Vec<Score>>();
 
     loop {
         let score: Score = scores.iter().cloned().sum();
@@ -80,21 +82,20 @@ pub fn score(cards: &[Card]) -> Score {
             if let Some(pos) = scores.iter().position(|c| c.0 == 11) {
                 scores[pos] = Score::new(1);
             } else {
-                // no 11 to flip 
+                // no 11 to flip
                 return score;
             }
         } else {
             // we have no issue here
-            return score
+            return score;
         }
     }
-    
 }
 
 /// Automatically produce the code for the cards
 macro_rules! build_cards {
     ( $($kind:ident => $value: expr),* ) => {
-        
+
         pub enum Card {
             $($kind),*
         }
@@ -110,7 +111,6 @@ macro_rules! build_cards {
         }
     };
 }
-
 
 build_cards! {
     Deuce => 2,
@@ -128,7 +128,6 @@ build_cards! {
     Ace => 11 // However it can be 1
 }
 
-
 impl AsRef<Card> for Card {
     fn as_ref(&self) -> &Card {
         self
@@ -144,7 +143,6 @@ impl Scorable for Card {
         standard_score(self)
     }
 }
-
 
 impl Scorable for &[Card] {
     fn score(&self) -> Score {

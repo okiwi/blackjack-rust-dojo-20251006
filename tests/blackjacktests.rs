@@ -1,5 +1,4 @@
-use blackjack_rust::{score, Scorable, standard_score, Card, Exclamation, Score};
-
+use blackjack_rust::{score, standard_score, Card, Exclamation, Scorable, Score};
 
 #[test]
 fn test_deuce_return_score_two() {
@@ -18,8 +17,6 @@ fn test_ten_ace_scores_blackjack() {
     let res = [Card::Ten, Card::Ace].score();
     assert!(res.exclamation() == Exclamation::Blackjack);
 }
-
-
 
 #[test]
 fn test_ace_ace_scores_bust() {
