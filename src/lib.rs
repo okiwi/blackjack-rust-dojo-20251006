@@ -50,7 +50,7 @@ pub fn scores(cards: &[Card]) -> Score {
     
 }
 
-
+/// Automatically produce the code for the cards
 macro_rules! build_cards {
     ( $($kind:ident => $value: expr),* ) => {
         
@@ -73,6 +73,16 @@ macro_rules! build_cards {
 
 build_cards! {
     Deuce => 2,
+    Three => 3,
+    Four => 4,
+    Five => 5,
+    Six => 6,
+    Seven => 7,
+    Height => 8,
+    Nine => 9,
     Ten => 10,
-    Ace => 11
+    Jack => 10,
+    Queen => 10,
+    King => 10,
+    Ace => 11 // However it can be 1
 }
